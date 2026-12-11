@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GoTrip | Your Boarding Pass</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f7ff;
+            color: #252344;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+        }
+
+        .navbar-brand {
+            color: #7048e8 !important;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            color: #ff795e;
+        }
+
+        .nav-link {
+            color: #555 !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 22px;
+        }
+
+        .nav-button {
+            background: #7048e8;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 30px;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg,#ff795e,#ffad58,#f6cf65);
+            color: white;
+            text-align: center;
+            padding: 55px 0 110px;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 13px;
+            color: #fff8eb;
+            margin-top: 10px;
+        }
+
+        /* TICKET SECTION */
+
+        .ticket-section {
+            margin-top: -55px;
+            position: relative;
+            padding-bottom: 75px;
+        }
+
+        .ticket-card {
+            max-width: 780px;
+            margin: auto;
+            background: white;
+            border-radius: 23px;
+            overflow: hidden;
+            box-shadow: 0 18px 55px rgba(70,50,140,.12);
+        }
+
+        /* HEADER */
+
+        .ticket-header {
+            background: linear-gradient(120deg,#7048e8,#a45de8,#dc71bc);
+            padding: 27px 32px;
+            color: white;
+        }
+
+        .ticket-header h3 {
+            font-size: 21px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .ticket-header p {
+            font-size: 11px;
+            margin: 7px 0 0;
+            color: #f0e8ff;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: #d9ffe9;
+            color: #108653;
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* BODY */
+
+        .ticket-body {
+            padding: 32px;
+        }
+
+        .ticket-number {
+            background: linear-gradient(120deg,#fff0e8,#fff8e7);
+            padding: 22px;
+            border-radius: 15px;
+            border-left: 5px solid #ff795e;
+            margin-bottom: 30px;
+        }
+
+        .ticket-number small {
+            color: #a38b78;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .ticket-number h2 {
+            color: #7048e8;
+            font-size: 30px;
+            font-weight: 800;
+            margin: 6px 0 0;
+        }
+
+        /* JOURNEY */
+
+        .journey-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .journey-box {
+            background: #f3f9ff;
+            padding: 30px 22px;
+            border-radius: 17px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            border: 1px solid #e3edfa;
+        }
+
+        .city {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .city small {
+            color: #8a98ad;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .city h3 {
+            color: #283b62;
+            font-size: 22px;
+            font-weight: 800;
+            margin: 9px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .city p {
+            color: #9aa6b8;
+            font-size: 10px;
+            margin: 0;
+        }
+
+        .journey-middle {
+            flex: 1;
+            text-align: center;
+            color: #7048e8;
+            padding: 0 12px;
+        }
+
+        .journey-middle i {
+            font-size: 25px;
+        }
+
+        .journey-middle hr {
+            border-top: 2px dashed #b9a4f5;
+            opacity: 1;
+            margin: 8px 0;
+        }
+
+        .journey-middle small {
+            font-size: 10px;
+            color: #a49bbd;
+        }
+
+        /* DETAILS */
+
+        .details-title {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .detail-box {
+            background: #faf9ff;
+            border: 1px solid #eeeafa;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 15px;
+            height: calc(100% - 15px);
+        }
+
+        .detail-icon {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .detail-label {
+            display: block;
+            color: #aaa;
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            font-weight: 700;
+            color: #393653;
+            overflow-wrap: anywhere;
+        }
+
+        .icon-purple {
+            color: #7048e8;
+        }
+
+        .icon-orange {
+            color: #ff795e;
+        }
+
+        .icon-green {
+            color: #12a779;
+        }
+
+        .icon-blue {
+            color: #3895e8;
+        }
+
+        /* PRICE */
+
+        .price-box {
+            background: linear-gradient(110deg,#e8fff4,#d9fff0);
+            border: 1px solid #c9f2dd;
+            padding: 22px;
+            border-radius: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .price-box span {
+            font-size: 13px;
+            color: #238765;
+            font-weight: 700;
+        }
+
+        .price-box h3 {
+            color: #0d9862;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+
+        .ticket-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 27px;
+        }
+
+        .btn-action {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .btn-search {
+            background: #eee8ff;
+            color: #7048e8;
+        }
+
+        .btn-search:hover {
+            background: #7048e8;
+            color: white;
+        }
+
+        .btn-home {
+            background: linear-gradient(110deg,#ff795e,#ffad58);
+            color: white;
+        }
+
+        .btn-home:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255,121,94,.25);
+        }
+
+        /* ERROR CARD */
+
+        .error-card {
+            max-width: 570px;
+            margin: auto;
+            padding: 42px 30px;
+            background: white;
+            border-radius: 23px;
+            text-align: center;
+            box-shadow: 0 18px 55px rgba(70,50,140,.12);
+        }
+
+        .error-icon {
+            font-size: 65px;
+            color: #ff626e;
+        }
+
+        .error-card h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #e84e62;
+            margin: 18px 0;
+        }
+
+        .invalid-id {
+            background: #fff0f0;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .invalid-id small {
+            color: #bd7373;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .invalid-id h2 {
+            color: #e84e62;
+            font-weight: 800;
+            margin: 5px 0 0;
+        }
+
+        .error-button {
+            display: inline-block;
+            background: linear-gradient(110deg,#7048e8,#a45de8);
+            color: white;
+            padding: 13px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .error-button:hover {
+            color: white;
+        }
+
+        footer {
+            background: #24213e;
+            color: #c9c5dc;
+            padding: 27px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        footer strong {
+            color: #ffad58;
+        }
+
+        @media(max-width:576px) {
+
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .ticket-body {
+                padding: 20px;
+            }
+
+            .ticket-header {
+                padding: 22px;
+            }
+
+            .journey-box {
+                padding: 20px 10px;
+            }
+
+            .city h3 {
+                font-size: 15px;
+            }
+
+            .journey-middle {
+                padding: 0 5px;
+            }
+
+            .journey-middle i {
+                font-size: 19px;
+            }
+
+            .ticket-actions {
+                flex-direction: column;
+            }
+
+            .price-box h3 {
+                font-size: 21px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/telusko/passenger-form}">
+            <i class="bi bi-airplane-engines-fill brand-icon"></i>
+            GoTrip
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/telusko/passenger-form}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/telusko/passenger-form}">
+                        Book Ticket
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-button" th:href="@{/telusko/ticket-form}">
+                        <i class="bi bi-ticket-perforated"></i>
+                        My Ticket
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-icon">
+            <i class="bi bi-patch-check-fill"></i>
+        </div>
+
+        <h1>Your Adventure Awaits!</h1>
+
+        <p>
+            Your booking details, all in one place.
+            Have a wonderful journey!
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- TICKET SECTION -->
+
+<section class="ticket-section">
+
+    <div class="container">
+
+
+        <!-- SUCCESSFUL TICKET -->
+
+        <div th:if="${ticket != null}" class="ticket-card">
+
+
+            <!-- TICKET HEADER -->
+
+            <div class="ticket-header">
+
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                    <div>
+
+                        <h3>
+                            <i class="bi bi-airplane-engines-fill me-2"></i>
+                            GoTrip Boarding Pass
+                        </h3>
+
+                        <p>YOUR JOURNEY. YOUR MEMORIES.</p>
+
+                    </div>
+
+                    <span class="status-badge">
+
+                        <i class="bi bi-check-circle-fill me-1"></i>
+
+                        <span th:text="${ticket.status}"></span>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- TICKET BODY -->
+
+            <div class="ticket-body">
+
+
+                <!-- TICKET NUMBER -->
+
+                <div class="ticket-number">
+
+                    <small>
+                        <i class="bi bi-ticket-perforated-fill me-1"></i>
+                        YOUR TICKET NUMBER
+                    </small>
+
+                    <h2 th:text="${ticket.ticketNumber}"></h2>
+
+                </div>
+
+
+                <!-- JOURNEY -->
+
+                <h5 class="journey-title">
+
+                    <i class="bi bi-geo-alt-fill me-2"
+                       style="color:#ff795e"></i>
+
+                    Your Journey
+
+                </h5>
+
+
+                <div class="journey-box">
+
+                    <div class="city">
+
+                        <small>DEPARTURE FROM</small>
+
+                        <h3 th:text="${ticket.departure}"></h3>
+
+                        <p>Starting point</p>
+
+                    </div>
+
+
+                    <div class="journey-middle">
+
+                        <i class="bi bi-airplane-fill"></i>
+
+                        <hr>
+
+                        <small>HAVE A SAFE TRIP</small>
+
+                    </div>
+
+
+                    <div class="city text-end">
+
+                        <small>ARRIVAL AT</small>
+
+                        <h3 th:text="${ticket.arrival}"></h3>
+
+                        <p>Destination</p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PASSENGER DETAILS -->
+
+                <h5 class="details-title">
+
+                    <i class="bi bi-person-vcard-fill me-2"
+                       style="color:#7048e8"></i>
+
+                    Passenger Details
+
+                </h5>
+
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <div class="detail-box">
+
+                            <div class="detail-icon icon-purple">
+                                <i class="bi bi-person-circle"></i>
+                            </div>
+
+                            <span class="detail-label">PASSENGER NAME</span>
+
+                            <div class="detail-value"
+                                 th:text="${ticket.name}">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <div class="detail-box">
+
+                            <div class="detail-icon icon-orange">
+                                <i class="bi bi-calendar-event"></i>
+                            </div>
+
+                            <span class="detail-label">DATE OF JOURNEY</span>
+
+                            <div class="detail-value"
+                                 th:text="${ticket.dateOfJourney}">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRICE -->
+
+                <div class="price-box">
+
+                    <span>
+                        <i class="bi bi-wallet-fill me-2"></i>
+                        Total Ticket Price
+                    </span>
+
+                    <h3>
+                        ₹ <span th:text="${ticket.ticketPrice}"></span>
+                    </h3>
+
+                </div>
+
+
+                <!-- ACTION BUTTONS -->
+
+                <div class="ticket-actions">
+
+                    <a th:href="@{/telusko/ticket-form}"
+                       class="btn-action btn-search">
+
+                        <i class="bi bi-search me-2"></i>
+                        Search Another Ticket
+
+                    </a>
+
+
+                    <a th:href="@{/telusko/passenger-form}"
+                       class="btn-action btn-home">
+
+                        <i class="bi bi-house-fill me-2"></i>
+                        Back to Home
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- INVALID TICKET -->
+
+        <div th:unless="${ticket != null}" class="error-card">
+
+            <div class="error-icon">
+                <i class="bi bi-ticket-perforated-fill"></i>
+            </div>
+
+            <h3>Ticket Not Booked!</h3>
+
+            <p class="text-muted">
+                Sorry! We couldn't find a booking associated
+                with this Ticket ID.
+            </p>
+
+
+            <div class="invalid-id">
+
+                <small>YOUR ENTERED TICKET NUMBER</small>
+
+                <h2 th:text="${requestedTicketNumber != null ? requestedTicketNumber : 'Not available'}">
+                </h2>
+
+            </div>
+
+
+            <div class="alert alert-danger text-start">
+
+                <i class="bi bi-exclamation-circle-fill me-2"></i>
+
+                Ticket number
+
+                <strong th:text="${requestedTicketNumber}"></strong>
+
+                does not exist. Please check your Ticket ID.
+
+            </div>
+
+
+            <a th:href="@{/telusko/ticket-form}"
+               class="error-button">
+
+                <i class="bi bi-arrow-repeat me-2"></i>
+                Try Another Ticket ID
+
+            </a>
+
+            <br>
+
+            <a th:href="@{/telusko/passenger-form}"
+               class="btn btn-outline-secondary mt-3"
+               style="border-radius:25px;font-size:12px;">
+
+                <i class="bi bi-house me-2"></i>
+                Back to Home
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 <strong>GoTrip</strong> | Explore More, Travel More!
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

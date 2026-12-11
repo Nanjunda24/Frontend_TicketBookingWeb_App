@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GoTrip | Find Your Ticket</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4fbfa;
+            color: #243747;
+        }
+
+        .navbar {
+            background: white;
+            padding: 16px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+        }
+
+        .navbar-brand {
+            color: #7048e8 !important;
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .brand-icon {
+            color: #ff795e;
+        }
+
+        .nav-link {
+            color: #555 !important;
+            font-size: 14px;
+            font-weight: 600;
+            margin-left: 22px;
+        }
+
+        .nav-button {
+            background: #13a99b;
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 30px;
+        }
+
+        .nav-button:hover {
+            background: #0b897d;
+            color: white !important;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(120deg, #12b8a6, #39c7c1, #5e9ff5);
+            padding: 70px 0 145px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: "";
+            width: 250px;
+            height: 250px;
+            position: absolute;
+            background: rgba(255,255,255,.13);
+            border-radius: 50%;
+            top: -100px;
+            left: -60px;
+        }
+
+        .hero-icon {
+            font-size: 62px;
+            color: #fff1a6;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: #eaffff;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* SEARCH CARD */
+
+        .search-section {
+            margin-top: -85px;
+            position: relative;
+            padding-bottom: 75px;
+        }
+
+        .search-card {
+            max-width: 560px;
+            margin: auto;
+            background: white;
+            padding: 42px;
+            border-radius: 25px;
+            box-shadow: 0 18px 55px rgba(30,130,130,.12);
+            text-align: center;
+        }
+
+        .search-icon {
+            width: 82px;
+            height: 82px;
+            background: linear-gradient(135deg,#fff0e8,#ffe1bd);
+            color: #ff795e;
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            margin: 0 auto 22px;
+        }
+
+        .search-card h2 {
+            font-weight: 800;
+            font-size: 25px;
+        }
+
+        .search-card > p {
+            color: #999;
+            font-size: 13px;
+            margin: 12px 0 30px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 600;
+            display: block;
+            text-align: left;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .form-control {
+            height: 57px;
+            border-radius: 12px;
+            border: 1px solid #e5ecee;
+            background: #f7fbfb;
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #13b5a5;
+            box-shadow: 0 0 0 3px rgba(19,181,165,.12);
+        }
+
+        .btn-search {
+            width: 100%;
+            border: none;
+            background: linear-gradient(110deg,#ff795e,#ffad58);
+            color: white;
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: .3s;
+        }
+
+        .btn-search:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,121,94,.25);
+        }
+
+        .info-box {
+            background: #eafff9;
+            border: 1px solid #c7f3e7;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: left;
+            color: #238b7b;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-top: 25px;
+        }
+
+        .back-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #7048e8;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 25px;
+        }
+
+        .back-link:hover {
+            color: #ff795e;
+        }
+
+        /* BOTTOM FEATURES */
+
+        .mini-features {
+            max-width: 560px;
+            margin: 30px auto 0;
+        }
+
+        .mini-card {
+            background: white;
+            padding: 17px 10px;
+            border-radius: 13px;
+            text-align: center;
+            height: 100%;
+        }
+
+        .mini-card i {
+            font-size: 23px;
+            color: #13a99b;
+        }
+
+        .mini-card p {
+            font-size: 11px;
+            font-weight: 600;
+            margin: 7px 0 0;
+            color: #777;
+        }
+
+        footer {
+            background: #243747;
+            color: #d0dce4;
+            padding: 25px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        @media(max-width:576px) {
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .search-card {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container">
+
+        <a class="navbar-brand" th:href="@{/telusko/passenger-form}">
+            <i class="bi bi-airplane-engines-fill brand-icon"></i>
+            GoTrip
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/telusko/passenger-form}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" th:href="@{/telusko/passenger-form}">
+                        Book Ticket
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link nav-button" href="#">
+                        <i class="bi bi-ticket-perforated"></i>
+                        My Ticket
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-icon">
+            <i class="bi bi-search-heart"></i>
+        </div>
+
+        <h1>Find Your Adventure!</h1>
+
+        <p>
+            Your ticket is just one search away.
+            Let's find your next journey.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH FORM -->
+
+<section class="search-section">
+
+    <div class="container">
+
+        <div class="search-card">
+
+            <div class="search-icon">
+                <i class="bi bi-ticket-detailed-fill"></i>
+            </div>
+
+            <h2>Where's Your Ticket?</h2>
+
+            <p>
+                Enter your unique Ticket ID to access your booking information.
+            </p>
+
+            <form th:action="@{/telusko/get-ticket}" method="get">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        <i class="bi bi-hash" style="color:#13a99b"></i>
+                        Enter Your Ticket ID
+                    </label>
+
+                    <input type="number"
+                           name="ticketNumber"
+                           class="form-control"
+                           placeholder="Example: 1001"
+                           min="1"
+                           required>
+
+                </div>
+
+                <button type="submit" class="btn-search">
+
+                    <i class="bi bi-search me-2"></i>
+                    Search My Ticket
+                    <i class="bi bi-arrow-right ms-2"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="info-box">
+
+                <i class="bi bi-lightbulb-fill me-2"></i>
+
+                <strong>Travel tip:</strong>
+
+                Your Ticket ID is provided after a successful booking.
+                Keep it safe to retrieve your ticket anytime.
+
+            </div>
+
+
+            <a th:href="@{/telusko/passenger-form}" class="back-link">
+
+                <i class="bi bi-arrow-left me-2"></i>
+                Back to Booking Page
+
+            </a>
+
+        </div>
+
+
+        <!-- MINI FEATURES -->
+
+        <div class="mini-features">
+
+            <div class="row g-3">
+
+                <div class="col-4">
+
+                    <div class="mini-card">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        <p>Easy Access</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-4">
+
+                    <div class="mini-card">
+
+                        <i class="bi bi-clock-history"></i>
+
+                        <p>Quick Search</p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-4">
+
+                    <div class="mini-card">
+
+                        <i class="bi bi-ticket-perforated"></i>
+
+                        <p>Ticket Details</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 GoTrip | Your Journey, Our Priority!
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
